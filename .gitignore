@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+uploads/
+chroma_db/
+instance/
+frontend/.env
+frontend/.env.productionvenv/

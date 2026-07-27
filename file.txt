@@ -1,0 +1,1 @@
+Machine learning is a subset of artificial intelligence. It allows systems to learn from data and improve over time without being explicitly programmed.

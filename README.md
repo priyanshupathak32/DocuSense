@@ -9,8 +9,7 @@ Before running the project, install these manually:
 - Python 3.11
 - Redis — `brew install redis`
 - Node.js v18+ — https://nodejs.org
-- Ollama — https://ollama.com/download
-  - After installing: `ollama pull llama3.2`
+- A free Groq API key — https://console.groq.com/keys (answers are generated with Groq's `llama-3.1-8b-instant`)
 
 ## Setup
 
@@ -48,6 +47,16 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Deploy
+
+The backend (API + Celery worker) is described in `render.yaml`; the frontend is a static Vite build.
+
+1. **Backend on Render:** *New → Blueprint*, point it at this repo. Fill in the `sync: false` variables: `FLASK_SECRET_KEY`, `JWT_SECRET_KEY`, `SQLALCHEMY_DATABASE_URI` (a Render Postgres URL), `CELERY_BROKER_URL` and `CELERY_RESULT_BACKEND` (a Redis URL, e.g. Render Key Value), `GROQ_API_KEY`, and `CORS_ORIGINS` (your frontend URL).
+2. **Frontend on Vercel:** import the repo with root directory `frontend`, and set `VITE_API_URL` to the Render API URL (see `frontend/.env.production.example`).
+3. Open the frontend, register a user, upload a document and ask a question.
+
+Free-tier Render services sleep when idle, so the first request after a pause can take about 30 seconds.
 
 ## API
 

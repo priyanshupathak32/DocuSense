@@ -9,3 +9,5 @@ frontend/.env.productionvenv/
 venv/
 
 frontend/.env.production
+
+.DS_Store

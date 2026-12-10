@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      # The heavy ML packages (sentence-transformers, chromadb) are stubbed in
+      # tests/conftest.py, so CI installs only what the tests actually import.
+      - name: Install test dependencies
+        run: >
+          pip install pytest flask flask-sqlalchemy flask-jwt-extended flask-cors
+          "Flask-Limiter==4.1.1" celery python-dotenv requests PyMuPDF
+          pytesseract Pillow
+      - name: Run tests
+        run: python -m pytest -q

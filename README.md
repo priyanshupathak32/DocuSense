@@ -9,7 +9,7 @@ Before running the project, install these manually:
 - Python 3.11
 - Redis — `brew install redis`
 - Node.js v18+ — https://nodejs.org
-- A free Groq API key — https://console.groq.com/keys (answers are generated with Groq's `llama-3.1-8b-instant`)
+- A free Groq API key — https://console.groq.com/keys (answers are generated with Groq's `openai/gpt-oss-20b`)
 
 ## Setup
 

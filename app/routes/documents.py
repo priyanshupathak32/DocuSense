@@ -390,7 +390,7 @@ def query_document(doc_id):
                         "model": groq_model,
                         "messages": [{"role": "user", "content": prompt}],
                         "stream": True,
-                        "max_tokens": 1024,
+                        "max_tokens": 2048,  # gpt-oss is a reasoning model; leave room for reasoning tokens
                     },
                     stream=True,
                     timeout=60,
